@@ -9,12 +9,12 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.event.ActionEvent;
+import society.App;
 import society.model.Empleado;
 import society.model.EmpleadoDao;
 import society.model.Proyecto;
 import javafx.fxml.FXMLLoader;
 import java.io.IOException;
-import java.net.URL;
 
 public class FrmDiseno1 {
     @FXML private ComboBox<Empleado> cmbEmpleado;
@@ -60,23 +60,25 @@ public class FrmDiseno1 {
     @FXML
     public void handleAdministrar(ActionEvent event) {
         try {
-            URL resource = getClass().getResource("/society/FrmDiseno2.fxml");
-            if (resource == null) {
-                throw new IOException("No se encontró el archivo FrmDiseno2.fxml en la ruta /society/");
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("FrmDiseno2.fxml"));
+            if (loader.getLocation() == null) {
+                throw new IOException("No se encontro el archivo FrmDiseno2.fxml.");
             }
-            FXMLLoader loader = new FXMLLoader(resource);
+
             Parent root = loader.load();
-            
+            Stage ownerStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
             Stage adminStage = new Stage();
-            adminStage.setTitle("Gestión de Empleados");
+            adminStage.setTitle("Gestion de Empleados");
             adminStage.setScene(new Scene(root));
-            adminStage.setModality(Modality.APPLICATION_MODAL);
-            adminStage.show();
+            adminStage.initOwner(ownerStage);
+            adminStage.initModality(Modality.WINDOW_MODAL);
+            adminStage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error de Carga");
-            alert.setHeaderText("Error al abrir la ventana de gestión");
+            alert.setHeaderText("Error al abrir la ventana de gestion");
             alert.setContentText(e.getMessage());
             alert.showAndWait();
         }
