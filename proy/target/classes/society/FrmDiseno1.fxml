@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" alignment="CENTER" xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="society.controller.FrmDiseno1">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Cálculo de Pagos de Proyecto" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <Label text="Empleado:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cmbEmpleado" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Nombre Proyecto:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtProyecto" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Complejidad:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="cmbComplejidad" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Horas Trabajadas:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtHoras" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Calcular Pagos" onAction="#handleCalcular" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Gestionar Empleados" onAction="#handleAdministrar"/>
+    </HBox>
+
+    <TextArea fx:id="txtResultado" editable="false" prefHeight="250" prefWidth="400" 
+              style="-fx-font-family: 'Monospaced';"/>
+</VBox>
